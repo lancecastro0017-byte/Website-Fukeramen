@@ -49,6 +49,10 @@ footer a:hover {
   text-decoration: underline;
 }
 
+.products-contains{
+    margin-top:70px;
+}
+
 /* ==== SHAPES ====*/
 
 .square {
@@ -173,101 +177,6 @@ footer a:hover {
     padding: 10px;
     border: 3px none #f9eeb7;
 
-}
-
-/* ==== SIGN IN====*/
-
-.sign-inbtn {
-    background-color: #313131;
-    color: #f9eeb7;
-    font-size: 18px;
-    width: 85px;
-    position: absolute;
-    right: 35px;
-    top: 50px;
-    padding: 7px;
-    border-radius: 11px;
-    border-color:  #f9eeb7;
-    border-width: 2px;
-    border-style: solid;
-}
-.signin-content{
-    display: none;
-    background-color: #bffaad;
-    color: rgb(116, 97, 12);
-    position: absolute;
-    left: 10px;
-    top: 170px;
-    padding: 10px;
-    border-radius: 11px;
-    border-color: oklab(93.257% -0.11796 0.17514);
-    border-width: 3px;
-    border-style: solid;
-    outline: none;
-}
-
-/* ==== NAVIGATION ====*/
-
-
-/* ==== CART ====*/
-
-#Cartbutton {
-    position: absolute;
-    right: 35px;
-    top: 100px;
-    z-index: 10;
-}
-.cart-btn {
-    background-color: #313131;
-    color: #bffaad;
-    font-size: 18px;
-    width: 60px;
-    padding: 7px;
-    border: 2px solid #bffaad;
-    border-radius: 11px;
-    cursor: pointer;
-}
-#cart {
-    width: 300px;
-    height: 645px;
-    background-color: #313131;
-    color: #bffaad;
-    font-family: Arial, sans-serif;
-    padding: 20px;
-    position: fixed;
-    right: 30px;
-    top: 180px;
-    border-radius: 15px;
-    border: 2px solid #bffaad;
-    z-index: 1000;
-    box-sizing: border-box;
-}
-#cart h3 {
-    margin-top: 0;
-    color: #bffaad;
-}
-#cart button:last-of-type {
-    background-color: #27ae60;
-    color: #ffffff;
-    font-size: 18px;
-    padding: 8px 15px;
-    border-radius: 12px;
-    cursor: pointer;
-    border: none;
-
-    position: left;
-    bottom: 20px;
-    right: 20px;
-}
-#cart button:last-of-type:hover {
-    background: #219150;
-}
-#cart-list {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    overflow-y:auto; 
-    height: 420px;
 }
 
 .remove-btn {
