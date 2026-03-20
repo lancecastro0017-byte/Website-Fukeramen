@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lance's Website</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <title> Fuji-Ramen!</title>
+</head>
+<body>
+    
+<div>  
+   <div class="square"></div>
+   <div class="square2"></div>
+
+</div>
+    <div id="welcome-screen">
+    <div class="welcome-box">
+        <h1>Welcome to Fuji Ramen!</h1>
+        <p>Disclaimer: This order contains uncooked ramen, which the customer is responsible for cooking.</p>
+        <button onclick="enterSite()">Enter Shop</button>
+    </div>
+</div>
+
+<div id="Cartbutton" id="cart">
+
+    <button onclick="showCart()" class="cart-btn" value = "cartbutton">
+        <i class="fa-solid fa-cart-shopping"></i>
+    </button>
+    </div>
+
+            <div id="cart" style="display:none;">
+    <h3>Your Cart <i class="fa-solid fa-cart-shopping">:</i></h3>
+    <ul id="cart-list"></ul>
+    <p>Total: ₱<span id="cart-total">0</span></p>
+    <button onclick="checkout()">Checkout</button>
+
+</div>
+
+    <div>
+     <img src = "Images/Header.jpg" alt = "Header Image" style = 
+        "width: 100%; 
+        height: 170px;
+        position: cover;">
+    
+    </div>
+    <div>
+     <img src = "Images/Logo.png" alt = "Logo Image" style = 
+        "width: 200px; 
+        height: 200px;
+        position: absolute; 
+        left: 1px;
+        top: 0px;">
+
+    <button onclick="showOptions()" class="home" value = "Housebutton">🏠︎</button>
+</div>
+
+        <button onclick="showOptions()" class="sign-inbtn" value = "Signinbutton">Sign In</button>
+        <div id="sign-inbtn" class="signin-content">
+        
+    </div>
+
+    <input type="text" class= "textbox" placeholder="Search...">
+    <div id="noodles-btn">
+
+    <h6>Order here</h6>
+    <div> <button onclick="ShowProducts()" class="noodle-btn">Noodles</button>
+    <section class="products" id="products"></section>
+    </div>
+
+    <button onclick="showSides()" class="sidedish-btn">Choose your Sidedish</button>
+    </div> 
+
+        <div id="sidedish" class = "Sidedish-Container">
+            <h3>Pick your Side Dish</h3>
+
+            <div class="sidecontent">
+
+            <div class="sides-item">
+            <img src ="Images/SideDishes/Sidedish1.jpg" 
+                    style=" 
+                        width: 200px;
+                        height: 200px;
+                        position: relative; 
+                        border-radius: 11px;">
+
+            <p class="Description">Fish Cake - Smooth and springy fish cakes, sliced and served warm. Their subtle flavor and chewy texture make them a perfect complement to ramen or as a standalone snack.
+            </p>
+             <label> ₱ 2000</label><br>
+            <button class="addtocart-btn" onclick="addtocart('Fish Cake', 2000)">Add To Cart</button>
+            </div>
+            
+
+            <div class="sides-item">
+                <img src ="Images/SideDishes/Sidedish2.jpg"
+                    style="
+                        width: 200px;
+                        height: 200px;
+                        position: relative; 
+                        border-radius: 11px"> 
+
+            <p class="Description">Steamed shumai or bao‑style dumplings – soft, steamed meat dumplings topped with green onion and a soy dipping sauce.
+            </p>
+             <label> ₱ 2000</label><br>
+            <button class="addtocart-btn" onclick="addtocart('Bao-Style dumplings', 2000)">Add To Cart</button>
+
+            </div>
+            
+            <div class="sides-item">
+                <img src ="Images/SideDishes/Sidedish3.jpg"
+                    style="
+                        width: 200px;
+                        height: 200px;
+                        position: relative; 
+                        border-radius: 11px">
+
+            <p class="Description">Pan-fried gyoza – Japanese dumplings with a crispy bottom, served with green onions and dipping sauce.
+            </p>
+             <label> ₱ 2000</label><br>
+            <button class="addtocart-btn" onclick="addtocart('Pan-Fried Gyoza', 2000)">Add To Cart</button>
+            </div>
+
+            <div class="sides-item">
+                <img src ="Images/SideDishes/Sidedish4.jpg"
+                    style="
+                        width: 200px;
+                        height: 200px;
+                        position: relative; 
+                        border-radius: 11px">
+
+            <p class="Description"> Tempura shrimp and vegetables – lightly battered and deep-fried seafood and veggies served with a dipping sauce.
+            </p>
+            <label> ₱ 2000</label><br>
+            <button class="addtocart-btn" onclick="addtocart('Tempura Shrimp and Vegetables', 2000)">Add To Cart</button>
+        
+            </div>
+
+            <div class="sides-item">
+                <img src="Images/SideDishes/Sidedish5.jpg"
+                    style="
+                        width: 200px;
+                        height: 200px;
+                        position: relative; 
+                        border-radius: 11px">
+
+             <p class="Description">Sharks Fin – A luxurious delicacy served in a rich, golden broth. Tender strands of shark’s fin shimmer in the soup, balanced with a touch of fresh cilantro garnish for a refined finish.
+             </p>
+             <label> ₱ 2000</label><br>
+             <button  class="addtocart-btn"onclick="addtocart('Sharks Fin', 2000)">Add To Cart</button> 
+             </div>
+
+             <button onclick="showSides()" class="Sidedish2">Done</button>
+        </div>
+</div>
+ 
+<div>
+
+    <button onclick="showIngredients()" class="ingredients-btn">Choose your Ingredients</button>
+    </div> 
+
+        <div id="ingredients" class = "Ingredients-Container">
+            <h3>Choose your Ingredients</h3>
+
+            <div class="ingredientscontent">
+
+            <div class="ingredients-item">
+            <img src ="Images/Ingredients/Wood Ear Mushrooms.jpg" 
+                    style=" 
+                        width: 200px;
+                        height: 200px;
+                        position: relative; 
+                        border-radius: 11px;">
+
+            <p class="Description">Wood Ear Mushroom - Essential for its unique "crunchy-snap" texture; it doesn't soak up liquid, staying firm until the last bite.
+            </p>
+            <label> ₱ 3000</label>
+            <button class="addtocart-btn" onclick="addtocart('Wood Ear Mushroom', 3000)">Add To Cart</button> 
+            </div>
+
+            <div class="ingredients-item">
+                <img src ="Images/Ingredients/Boiled Egg.jpg"
+                    style="
+                        width: 200px;
+                        height: 200px;
+                        position: relative; 
+                        border-radius: 11px"> 
+
+            <p class="Description">Boiled Egg – The creamy, jammy yolk acts as a secondary sauce, enriching the broth as you eat.
+            </p>
+            <label> ₱ 3000</label>
+            <button class="addtocart-btn" onclick="addtocart('Boiled Egg', 3000)">Add To Cart</button> 
+            </div>
+            
+            <div class="ingredients-item">
+                <img src ="Images/Ingredients/Bok Choy.jpg"
+                    style="
+                        width: 200px;
+                        height: 200px;
+                        position: relative; 
+                        border-radius: 11px">
+
+            <p class="Description">Bok Choy – Provides a fresh, peppery crunch and a splash of vibrant green to balance out heavy oils.
+            </p>
+            <label> ₱ 3000</label>
+            <button class="addtocart-btn" onclick="addtocart('Bok Choy', 3000)">Add To Cart</button> 
+            </div>
+
+            <div class="ingredients-item">
+                <img src ="Images/Ingredients/Chashu.jpg"
+                    style="
+                        width: 200px;
+                        height: 200px;
+                        position: relative; 
+                        border-radius: 11px">
+
+            <p class="Description"> Chashu – The gold standard; braised pork belly that melts into the broth, adding fatty richness.
+            </p>
+            <label> ₱ 3000</label>
+            <button class="addtocart-btn" onclick="addtocart('Chashu', 3000)">Add To Cart</button> 
+            </div>
+
+            <div class="ingredients-item">
+                <img src="Images/Ingredients/Corn.jpg"
+                    style="
+                        width: 200px;
+                        height: 200px;
+                        position: relative; 
+                        border-radius: 11px">
+
+             <p class="Description">Corn – Adds pops of sweetness that contrast beautifully against spicy or savory broths (a staple in Hokkaido-style ramen). 
+             </p>
+             <label> ₱ 3000</label>
+             <button class="addtocart-btn" onclick="addtocart('Corn', 3000)">Add To Cart</button>   
+             </div>
+
+             <div class="ingredients-item">
+            <img src ="Images/Ingredients/Crispy Bacon.jpg" 
+                    style=" 
+                        width: 200px;
+                        height: 200px;
+                        position: relative; 
+                        border-radius: 11px;">
+
+            <p class="Description">Crispy Bacon - An unconventional but smoky "salty bomb" that provides a familiar crunch and fat profile.
+            </p>
+            <label> ₱ 3000</label>
+            <button class="addtocart-btn" onclick="addtocart('Crispy Bacon', 3000)">Add To Cart</button> 
+            </div>
+
+            <div class="ingredients-item">
+                <img src ="Images/Ingredients/Enoki Mushrooms.jpg"
+                    style="
+                        width: 200px;
+                        height: 200px;
+                        position: relative; 
+                        border-radius: 11px"> 
+
+            <p class="Description">Enoki Mushroom‑These delicate strands mimic the shape of the noodles while adding an earthy, floral aroma.
+            </p>
+            <label> ₱ 3000</label>
+            <button class="addtocart-btn" onclick="addtocart('Enoki Mushroom ', 3000)">Add To Cart</button> 
+            </div>
+            
+            <div class="ingredients-item">
+                <img src ="Images/Ingredients/Grilled Chicken Thigh.jpg"
+                    style="
+                        width: 200px;
+                        height: 200px;
+                        position: relative; 
+                        border-radius: 11px">
+
+            <p class="Description">Grilled Chicken Thigh – A smoky, juicy alternative for those who want a lighter protein without sacrificing flavor.
+            </p>
+            <label> ₱ 3000</label>
+            <button class="addtocart-btn" onclick="addtocart('Grilled Chicken Thigh', 3000)">Add To Cart</button>  
+            </div>
+
+            <div class="ingredients-item">
+                <img src ="Images/Ingredients/Ground Pork.jpg"
+                    style="
+                        width: 200px;
+                        height: 200px;
+                        position: relative; 
+                        border-radius: 11px">
+
+            <p class="Description"> Ground Pork – Usually seasoned with chili or miso (like in Tantamen), it adds a gritty, savory depth to every spoonful.
+            </p>
+            <label> ₱ 3000</label>
+            <button class="addtocart-btn" onclick="addtocart('Ground Pork', 3000)">Add To Cart</button> 
+            </div>
+
+            <div class="ingredients-item">
+                <img src="Images/Ingredients/Imitation Crab.jpg"
+                    style="
+                        width: 200px;
+                        height: 200px;
+                        position: relative; 
+                        border-radius: 11px">
+
+             <p class="Description">Imitation Crab –Adds a subtle sweetness and a soft, shredded texture that pairs perfectly with creamy broths.
+             </p>
+             <label> ₱ 3000</label>
+             <button class="addtocart-btn" onclick="addtocart('Imitation Crab', 3000)">Add To Cart</button> 
+             </div>
+
+             <div class="ingredients-item">
+            <img src ="Images/Ingredients/Kakuni.jpg" 
+                    style=" 
+                        width: 200px;
+                        height: 200px;
+                        position: relative; 
+                        border-radius: 11px;">
+
+            <p class="Description">Kakuni - Thick-cut braised pork cubes that offer a heartier, sweeter, and more decadent bite than chashu.
+            </p>
+            <label> ₱ 3000</label>
+            <button class="addtocart-btn" onclick="addtocart('Kakuni', 3000)">Add To Cart</button> 
+            </div>
+
+            <div class="ingredients-item">
+                <img src ="Images/Ingredients/Kimchi.jpg"
+                    style="
+                        width: 200px;
+                        height: 200px;
+                        position: relative; 
+                        border-radius: 11px"> 
+
+            <p class="Description">Kimchi – Introduces acidity and fermented heat, instantly transforming a simple broth into something complex.
+            </p>
+            <label> ₱ 3000</label>
+            <button class="addtocart-btn" onclick="addtocart('Kimchi', 3000)">Add To Cart</button> 
+            </div>
+            
+            <div class="ingredients-item">
+                <img src ="Images/Ingredients/Korean Rice Cakes.jpg"
+                    style="
+                        width: 200px;
+                        height: 200px;
+                        position: relative; 
+                        border-radius: 11px">
+
+            <p class="Description">Korean Rice Cake – Adds a chewy, pillowy texture that makes the bowl feel more filling and comforting.
+            </p>
+            <label> ₱ 3000</label>
+            <button class="addtocart-btn" onclick="addtocart('Korean Rice Cake', 3000)">Add To Cart</button> 
+            </div>
+
+            <div class="ingredients-item">
+                <img src ="Images/Ingredients/Menma.jpg"
+                    style="
+                        width: 200px;
+                        height: 200px;
+                        position: relative; 
+                        border-radius: 11px">
+
+            <p class="Description"> Menma – Fermented for a funky, savory punch and a fibrous chew you can’t get from other veggies
+            </p>
+            <label> ₱ 3000</label>
+            <button class="addtocart-btn" onclick="addtocart('Menma', 3000)">Add To Cart</button> 
+            </div>
+
+            <div class="ingredients-item">
+                <img src="Images/Ingredients/Moyashi.jpg"
+                    style="
+                        width: 200px;
+                        height: 200px;
+                        position: relative; 
+                        border-radius: 11px">
+
+             <p class="Description">Moyashi – Inexpensive and high-volume, they provide a refreshing, watery crunch that lightens the meal.
+             </p>
+             <label> ₱ 3000</label>
+             <button class="addtocart-btn" onclick="addtocart('Moyashi', 3000)">Add To Cart</button> 
+             </div>
+
+            <div class="ingredients-item">
+            <img src ="Images/Ingredients/Negi.jpg" 
+                    style=" 
+                        width: 200px;
+                        height: 200px;
+                        position: relative; 
+                        border-radius: 11px;">
+
+            <p class="Description">Negi - The sharp, fresh bite of raw scallion is crucial for cutting through the richness of the pork fat.
+            </p>
+            <label> ₱ 3000</label>
+            <button class="addtocart-btn" onclick="addtocart('Negi', 3000)">Add To Cart</button> 
+            </div>
+
+            <div class="ingredients-item">
+                <img src ="Images/Ingredients/Nori.jpg"
+                    style="
+                        width: 200px;
+                        height: 200px;
+                        position: relative; 
+                        border-radius: 11px"> 
+
+            <p class="Description">Nori – A structural element that adds a hit of "umami from the sea" and can be used to scoop up noodles.
+            </p>
+            <label> ₱ 3000</label>
+           <button class="addtocart-btn" onclick="addtocart('Nori', 3000)">Add To Cart</button> 
+            </div>
+            
+            <div class="ingredients-item">
+                <img src ="Images/Ingredients/Seafood.jpg"
+                    style="
+                        width: 200px;
+                        height: 200px;
+                        position: relative; 
+                        border-radius: 11px">
+
+            <p class="Description">SeaFood – Shrimp, scallops, or mussels turn a standard bowl into a light, briny, and premium experience.
+            </p>
+            <label> ₱ 3000</label>
+            <button class="addtocart-btn" onclick="addtocart('SeaFood', 3000)">Add To Cart</button> 
+            </div>
+
+            <div class="ingredients-item">
+                <img src ="Images/Ingredients/Spinach.jpg"
+                    style="
+                        width: 200px;
+                        height: 200px;
+                        position: relative; 
+                        border-radius: 11px">
+
+            <p class="Description"> Spinach – A classic "bitter" element that cuts through the saltiness of miso or shoyu bases.
+            </p>
+            <label> ₱ 3000</label>
+            <button class="addtocart-btn" onclick="addtocart('Spinach', 3000)">Add To Cart</button> 
+            </div>
+            
+             <button onclick="showIngredients()" class="ingredients2">Done</button>
+        </div>
+</div>
+
+
+
+        <button onclick="showDrinks()" class=" drinks-btn">Pick your drinks</button>
+</div>
+            <div id="drinks" class = "drinks-Container">
+            <h3>Pick your drinks</h3>
+
+            <div class="drinkscontent">
+
+            <div class="drinks-item">
+            <img src ="Images/Ingredients/Wood Ear Mushrooms.jpg" 
+                    style=" 
+                        width: 200px;
+                        height: 200px;
+                        position: relative; 
+                        border-radius: 11px;">
+
+            <p class="Description">Wood Ear Mushroom - Essential for its unique "crunchy-snap" texture; it doesn't soak up liquid, staying firm until the last bite.
+            </p>
+            <label> ₱ 3000</label><br>
+            <button class="addtocart-btn" onclick="addtocart('Wood Ear Mushroom', 3000)">Add To Cart</button> 
+            </div>
+
+            <div class="drinks-item">
+                <img src ="Images/Ingredients/Boiled Egg.jpg"
+                    style="
+                        width: 200px;
+                        height: 200px;
+                        position: relative; 
+                        border-radius: 11px"> 
+
+            <p class="Description">Boiled Egg – The creamy, jammy yolk acts as a secondary sauce, enriching the broth as you eat.
+            </p>
+            <label> ₱ 3000</label><br>
+            <button class="addtocart-btn" onclick="addtocart('Boiled Egg', 3000)">Add To Cart</button> 
+            </div>
+            
+            <div class="drinks-item">
+                <img src ="Images/Ingredients/Bok Choy.jpg"
+                    style="
+                        width: 200px;
+                        height: 200px;
+                        position: relative; 
+                        border-radius: 11px">
+
+            <p class="Description">Bok Choy – Provides a fresh, peppery crunch and a splash of vibrant green to balance out heavy oils.
+            </p>
+            <label> ₱ 3000</label><br>
+            <button class="addtocart-btn" onclick="addtocart('Bok Choy', 3000)">Add To Cart</button> 
+            </div>
+
+            <div class="drinks-item">
+                <img src ="Images/Ingredients/Chashu.jpg"
+                    style="
+                        width: 200px;
+                        height: 200px;
+                        position: relative; 
+                        border-radius: 11px">
+
+            <p class="Description"> Chashu – The gold standard; braised pork belly that melts into the broth, adding fatty richness.
+            </p>
+            <label> ₱ 3000</label><br>
+            <button class="addtocart-btn" onclick="addtocart('Chashu', 3000)">Add To Cart</button> 
+            </div>
+
+            <div class="drinks-item">
+                <img src="Images/Ingredients/Corn.jpg"
+                    style="
+                        width: 200px;
+                        height: 200px;
+                        position: relative; 
+                        border-radius: 11px">
+
+             <p class="Description">Corn – Adds pops of sweetness that contrast beautifully against spicy or savory broths (a staple in Hokkaido-style ramen). 
+             </p>
+             <label> ₱ 3000</label><br>
+             <button class="addtocart-btn" onclick="addtocart('Corn', 3000)">Add To Cart</button>   
+             </div>
+
+             <div class="drinks-item">
+            <img src ="Images/Ingredients/Crispy Bacon.jpg" 
+                    style=" 
+                        width: 200px;
+                        height: 200px;
+                        position: relative; 
+                        border-radius: 11px;">
+
+            <p class="Description">Crispy Bacon - An unconventional but smoky "salty bomb" that provides a familiar crunch and fat profile.
+            </p>
+            <label> ₱ 3000</label><br>
+            <button class="addtocart-btn" onclick="addtocart('Crispy Bacon', 3000)">Add To Cart</button> 
+            </div>
+
+            <div class="drinks-item">
+                <img src ="Images/Ingredients/Enoki Mushrooms.jpg"
+                    style="
+                        width: 200px;
+                        height: 200px;
+                        position: relative; 
+                        border-radius: 11px"> 
+
+            <p class="Description">Enoki Mushroom‑These delicate strands mimic the shape of the noodles while adding an earthy, floral aroma.
+            </p>
+            <label> ₱ 3000</label><br>
+            <button class="addtocart-btn" onclick="addtocart('Enoki Mushroom ', 3000)">Add To Cart</button> 
+            </div>
+            
+            <div class="drinks-item">
+                <img src ="Images/Ingredients/Grilled Chicken Thigh.jpg"
+                    style="
+                        width: 200px;
+                        height: 200px;
+                        position: relative; 
+                        border-radius: 11px">
+
+            <p class="Description">Grilled Chicken Thigh – A smoky, juicy alternative for those who want a lighter protein without sacrificing flavor.
+            </p>
+            <label> ₱ 3000</label><br>
+            <button class="addtocart-btn" onclick="addtocart('Grilled Chicken Thigh', 3000)">Add To Cart</button>  
+            </div>
+
+            <div class="drinks-item">
+                <img src ="Images/Ingredients/Ground Pork.jpg"
+                    style="
+                        width: 200px;
+                        height: 200px;
+                        position: relative; 
+                        border-radius: 11px">
+
+            <p class="Description"> Ground Pork – Usually seasoned with chili or miso (like in Tantamen), it adds a gritty, savory depth to every spoonful.
+            </p>
+            <label> ₱ 3000</label><br>
+            <button class="addtocart-btn" onclick="addtocart('Ground Pork', 3000)">Add To Cart</button> 
+            </div>
+
+            <div class="drinks-item">
+                <img src="Images/Ingredients/Imitation Crab.jpg"
+                    style="
+                        width: 200px;
+                        height: 200px;
+                        position: relative; 
+                        border-radius: 11px">
+
+             <p class="Description">Imitation Crab –Adds a subtle sweetness and a soft, shredded texture that pairs perfectly with creamy broths.
+             </p>
+             <label> ₱ 3000</label><br>
+             <button class="addtocart-btn" onclick="addtocart('Imitation Crab', 3000)">Add To Cart</button> 
+             </div>
+
+             <div class="drinks-item">
+            <img src ="Images/Ingredients/Kakuni.jpg" 
+                    style=" 
+                        width: 200px;
+                        height: 200px;
+                        position: relative; 
+                        border-radius: 11px;">
+
+            <p class="Description">Kakuni - Thick-cut braised pork cubes that offer a heartier, sweeter, and more decadent bite than chashu.
+            </p>
+            <label> ₱ 3000</label><br>
+            <button class="addtocart-btn" onclick="addtocart('Kakuni', 3000)">Add To Cart</button> 
+            </div>
+
+            <div class="drinks-item">
+                <img src ="Images/Ingredients/Kimchi.jpg"
+                    style="
+                        width: 200px;
+                        height: 200px;
+                        position: relative; 
+                        border-radius: 11px"> 
+
+            <p class="Description">Kimchi – Introduces acidity and fermented heat, instantly transforming a simple broth into something complex.
+            </p>
+            <label> ₱ 3000</label><br>
+            <button class="addtocart-btn" onclick="addtocart('Kimchi', 3000)">Add To Cart</button> 
+            </div>
+            
+            <div class="drinks-item">
+                <img src ="Images/Ingredients/Korean Rice Cakes.jpg"
+                    style="
+                        width: 200px;
+                        height: 200px;
+                        position: relative; 
+                        border-radius: 11px">
+
+            <p class="Description">Korean Rice Cake – Adds a chewy, pillowy texture that makes the bowl feel more filling and comforting.
+            </p>
+            <label> ₱ 3000</label><br>
+            <button class="addtocart-btn" onclick="addtocart('Korean Rice Cake', 3000)">Add To Cart</button> 
+            </div>
+
+            <div class="drinks-item">
+                <img src ="Images/Ingredients/Menma.jpg"
+                    style="
+                        width: 200px;
+                        height: 200px;
+                        position: relative; 
+                        border-radius: 11px">
+
+            <p class="Description"> Menma – Fermented for a funky, savory punch and a fibrous chew you can’t get from other veggies
+            </p>
+            <label> ₱ 3000</label><br>
+            <button class="addtocart-btn" onclick="addtocart('Menma', 3000)">Add To Cart</button> 
+            </div>
+
+            <div class="drinks-item">
+                <img src="Images/Ingredients/Moyashi.jpg"
+                    style="
+                        width: 200px;
+                        height: 200px;
+                        position: relative; 
+                        border-radius: 11px">
+
+             <p class="Description">Moyashi – Inexpensive and high-volume, they provide a refreshing, watery crunch that lightens the meal.
+             </p>
+             <label> ₱ 3000</label><br>
+             <button class="addtocart-btn" onclick="addtocart('Moyashi', 3000)">Add To Cart</button> 
+             </div>
+
+            gi<div class="drinks-item">
+            <img src ="Images/Ingredients/Negi.jpg" 
+                    style=" 
+                        width: 200px;
+                        height: 200px;
+                        position: relative; 
+                        border-radius: 11px;">
+
+            <p class="Description">Negi - The sharp, fresh bite of raw scallion is crucial for cutting through the richness of the pork fat.
+            </p>
+            <label> ₱ 3000</label><br>
+            <button class="addtocart-btn" onclick="addtocart('Negi', 3000)">Add To Cart</button> 
+            </div>
+
+            <div class="drinks-item">
+                <img src ="Images/Ingredients/Nori.jpg"
+                    style="
+                        width: 200px;
+                        height: 200px;
+                        position: relative; 
+                        border-radius: 11px"> 
+
+            <p class="Description">Nori – A structural element that adds a hit of "umami from the sea" and can be used to scoop up noodles.
+            </p>
+            <label> ₱ 3000</label><br>
+           <button class="addtocart-btn" onclick="addtocart('Nori', 3000)">Add To Cart</button> 
+            </div>
+            
+            <div class="drinks-item">
+                <img src ="Images/Ingredients/Seafood.jpg"
+                    style="
+                        width: 200px;
+                        height: 200px;
+                        position: relative; 
+                        border-radius: 11px">
+
+            <p class="Description">SeaFood – Shrimp, scallops, or mussels turn a standard bowl into a light, briny, and premium experience.
+            </p>
+            <label> ₱ 3000</label><br>
+            <button class="addtocart-btn" onclick="addtocart('SeaFood', 3000)">Add To Cart</button> 
+            </div>
+
+            <div class="drinks-item">
+                <img src ="Images/Ingredients/Spinach.jpg"
+                    style="
+                        width: 200px;
+                        height: 200px;
+                        position: relative; 
+                        border-radius: 11px">
+
+            <p class="Description"> Spinach – A classic "bitter" element that cuts through the saltiness of miso or shoyu bases.
+            </p>
+            <label> ₱ 3000</label><br>
+            <button class="addtocart-btn" onclick="addtocart('Spinach', 3000)">Add To Cart</button> 
+            </div>
+            
+             <button onclick="showDrinks()" class="drinks-btn2">Done</button>
+        </div>
+
+</div>
+
+<div id="alert-empty" class="modal-overlay" style="display: none;">
+  <div class="modal-content">
+    <p>Your cart is empty!</p>
+    <button onclick="closeAlert('alert-empty')">OK</button>
+  </div>
+</div>
+
+    <div id="custom-alert" class="modal-overlay" style="display: none;">
+        <div class="modal-content">
+                <i class="fa-solid fa-circle-check"></i>
+                <h2>Order Confirmed!</h2>
+                <p>Your ramen is being prepared and will be on the way shortly.</p>
+                <button onclick="closeAlert('custom-alert')">Enjoy!</button>
+        </div>
+
+    </div>
+
+
+    <footer>
+    <div class="footer-content">
+        <p>&copy; 2026 Fuji-Ramen</p>
+        <nav>
+            <ul>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+  </div>
+    </footer>
+
+<script src="scripts.js"></script>
+</body>
+</html>

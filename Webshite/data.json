@@ -1,0 +1,41 @@
+{
+    "products": [
+        {
+            "id": "1",
+            "name": "Noodle 1",
+            "description": "Ramen Noodles",
+            "price": 25,
+            "stock": 120,
+            "category": "Noodles",
+            "image": "Images/Noodles/Noodle1.jpg"
+        },
+        {
+            "id": "2",
+            "name": "Noodle 2",
+            "description": "Ramen Noodles",
+            "price": 25,
+            "stock": 120,
+            "category": "Noodles",
+            "image": "Images/Noodles/Noodle2.jpg"
+        },
+        {
+            "id": "3",
+            "name": "Noodle 3",
+            "description": "Ramen Noodles",
+            "price": 25,
+            "stock": 120,
+            "category": "Noodles",
+            "image": "Images/Noodles/Noodle3.jpg"
+
+        },
+        {
+            "id": "4",
+            "name": "Noodle 4",
+            "description": "Ramen Noodles",
+            "price": 25,
+            "stock": 120,
+            "category": "Noodles",
+            "image": "Images/Noodles/Noodle4.jpg"
+        }
+    ]
+}
